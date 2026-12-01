@@ -1,6 +1,5 @@
 type ArchiveWork = { file: string; series?: string; order?: number };
-declare global { interface Window { TANIBERGEN_WORKS?: ArchiveWork[] } }
-const works: ArchiveWork[] = (window.TANIBERGEN_WORKS || []).filter((work): work is ArchiveWork => Boolean(work && work.file));
+const works: ArchiveWork[] = ((window as Window & { TANIBERGEN_WORKS?: ArchiveWork[] }).TANIBERGEN_WORKS ?? []).filter((work) => Boolean(work && work.file));
 const mosaic = document.querySelector<HTMLElement>("#home-mosaic");
 const archive = document.querySelector<HTMLElement>("#archive-grid");
 const viewer = document.querySelector<HTMLElement>("#viewer");
@@ -27,6 +26,7 @@ function closeViewer(): void {
   if (viewerImage) viewerImage.removeAttribute("src");
 }
 function makeCard(work: ArchiveWork, index: number, className: string, parent: HTMLElement | null): void {
+  if (!parent) return;
   const figure = document.createElement("figure");
   figure.className = className;
   const button = document.createElement("button");
@@ -50,6 +50,7 @@ function makeCard(work: ArchiveWork, index: number, className: string, parent: H
   parent.append(figure);
 }
 function revealCards(parent: HTMLElement | null): void {
+  if (!parent) return;
   const cards = parent.querySelectorAll("figure");
   if (!("IntersectionObserver" in window)) {
     cards.forEach((card) => card.classList.add("is-visible"));
