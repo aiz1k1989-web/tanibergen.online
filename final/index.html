@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="A personal archive by Aizat Tanibergen. Photographs, notes and things worth keeping.">
+  <title>tanibergen.online / Final project</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="#top">tanibergen.online</a>
+    <nav aria-label="Main navigation">
+      <a href="#archive">Archive</a>
+      <a href="../blog/">Journal</a>
+      <a href="#about">About</a>
+      <a href="https://instagram.com/isaac_4u" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="intro">
+      <div class="intro-meta"><span>Independent archive</span><span>Almaty / elsewhere</span></div>
+      <h1>Things<br><em>worth</em> keeping.</h1>
+      <div class="intro-bottom">
+        <p>A personal collection of photographs, places, people and moments. Still changing, never really finished.</p>
+        <a class="scroll-cue" href="#archive">Scroll to explore <span>↓</span></a>
+      </div>
+    </section>
+
+    <section class="feature" aria-label="Featured photograph">
+      <figure class="feature-image">
+        <img id="feature-image" alt="" fetchpriority="high">
+        <figcaption><span>01 / Opening frame</span><span>Personal archive</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="archive-section" id="archive">
+      <div class="section-heading">
+        <div><span class="eyebrow">01 / Selected frames</span><h2>The archive</h2></div>
+        <p>Photographs in their original proportions.<br>Move through them at your own pace.</p>
+      </div>
+      <div class="photo-grid" id="photo-grid" aria-label="Photographic archive"></div>
+      <div class="archive-end"><span>End of this selection</span><span id="work-count">— frames</span></div>
+    </section>
+
+    <section class="journal-section">
+      <div class="section-heading">
+        <div><span class="eyebrow">02 / Notes</span><h2>Journal</h2></div>
+        <p>Short entries, passing thoughts<br>and records of ordinary days.</p>
+      </div>
+      <a class="journal-link" href="../blog/"><span>Read the journal</span><span>↗</span></a>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="section-heading">
+        <div><span class="eyebrow">03 / A little context</span><h2>About me</h2></div>
+        <p>Not a portfolio in the usual sense.<br>More like a place to keep things.</p>
+      </div>
+      <div class="about-grid">
+        <figure class="about-image"><img src="../previews/photos/me/IMG_9519.webp" alt="Aizat Tanibergen" loading="lazy" onerror="this.onerror=null;this.src='../photos/me/IMG_9519.jpg'"></figure>
+        <div class="about-copy">
+          <p class="about-lead">I’ve stepped away from making photographs and videos professionally. I’m not sure if that is temporary or permanent.</p>
+          <p>This website keeps a record of an earlier creative chapter: photographs, places, people and moments I wanted to hold on to.</p>
+          <a href="https://instagram.com/isaac_4u" target="_blank" rel="noopener noreferrer">@isaac_4u ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><a href="#top">tanibergen.online</a><span>Personal archive / © 2026</span><a href="../blog/">Journal ↗</a></footer>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photograph viewer">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close photograph">Close ×</button>
+    <button class="lightbox-prev" id="lightbox-prev" aria-label="Previous photograph">←</button>
+    <figure><img id="lightbox-image" alt=""><figcaption id="lightbox-caption"></figcaption></figure>
+    <button class="lightbox-next" id="lightbox-next" aria-label="Next photograph">→</button>
+  </div>
+
+  <script src="../index-main-works.js"></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
