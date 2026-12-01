@@ -1,4 +1,5 @@
 const archiveWorks = (window.TANIBERGEN_WORKS ?? []).filter((work) => work && work.file);
+const visibleWorks = archiveWorks.slice(0, 98);
 const grid = document.querySelector("#photo-grid");
 const featureImage = document.querySelector("#feature-image");
 const count = document.querySelector("#work-count");
@@ -9,12 +10,12 @@ let activeIndex = 0;
 const imagePath = (file) => `../${file.replace(/^\.\//, "")}`;
 const pad = (value) => String(value).padStart(2, "0");
 function showImage(index) {
-  if (!lightbox || !lightboxImage || !archiveWorks.length) return;
-  activeIndex = (index + archiveWorks.length) % archiveWorks.length;
-  const work = archiveWorks[activeIndex];
+  if (!lightbox || !lightboxImage || !visibleWorks.length) return;
+  activeIndex = (index + visibleWorks.length) % visibleWorks.length;
+  const work = visibleWorks[activeIndex];
   lightboxImage.src = imagePath(work.file);
   lightboxImage.alt = `Photograph ${pad(activeIndex + 1)}`;
-  if (caption) caption.textContent = `${pad(activeIndex + 1)} / ${pad(archiveWorks.length)}`;
+  if (caption) caption.textContent = `${pad(activeIndex + 1)} / ${pad(visibleWorks.length)}`;
   lightbox.hidden = false;
   document.body.style.overflow = "hidden";
 }
@@ -25,17 +26,17 @@ function closeViewer() {
   if (lightboxImage) lightboxImage.removeAttribute("src");
 }
 function buildArchive() {
-  if (!grid || !archiveWorks.length) return;
-  const selected = archiveWorks.slice(0, 98);
-  if (count) count.textContent = `${selected.length} frames`;
-  const first = selected[0];
+  if (!grid || !visibleWorks.length) return;
+  if (count) count.textContent = `${visibleWorks.length} frames`;
+  const first = visibleWorks[0];
   if (featureImage && first) featureImage.src = imagePath(first.file);
-  selected.forEach((work, index) => {
+  visibleWorks.slice(1).forEach((work, index) => {
+    const workIndex = index + 1;
     const figure = document.createElement("figure");
     figure.className = "archive-card";
     const button = document.createElement("button");
     button.type = "button";
-    button.setAttribute("aria-label", `Open photograph ${pad(index + 1)}`);
+    button.setAttribute("aria-label", `Open photograph ${pad(workIndex + 1)}`);
     const image = document.createElement("img");
     image.src = imagePath(work.file);
     image.alt = "";
@@ -45,10 +46,10 @@ function buildArchive() {
     const label = document.createElement("span");
     label.textContent = work.series ?? "Archive";
     const number = document.createElement("span");
-    number.textContent = pad(index + 1);
+    number.textContent = pad(workIndex + 1);
     figcaption.append(label, number);
     button.append(image);
-    button.addEventListener("click", () => showImage(index));
+    button.addEventListener("click", () => showImage(workIndex));
     figure.append(button, figcaption);
     grid.append(figure);
   });
