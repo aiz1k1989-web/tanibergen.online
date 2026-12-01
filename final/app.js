@@ -1,80 +1,84 @@
-const archiveWorks = (window.TANIBERGEN_WORKS ?? []).filter((work) => work && work.file);
-const visibleWorks = archiveWorks.slice(0, 98);
-const grid = document.querySelector("#photo-grid");
-const featureImage = document.querySelector("#feature-image");
+const works = (window.TANIBERGEN_WORKS || []).filter((work) => work && work.file);
+const mosaic = document.querySelector("#home-mosaic");
+const archive = document.querySelector("#archive-grid");
+const viewer = document.querySelector("#viewer");
+const viewerImage = document.querySelector("#viewer-image");
+const viewerCaption = document.querySelector("#viewer-caption");
 const count = document.querySelector("#work-count");
-const lightbox = document.querySelector("#lightbox");
-const lightboxImage = document.querySelector("#lightbox-image");
-const caption = document.querySelector("#lightbox-caption");
-let activeIndex = 0;
-const imagePath = (file) => `../${file.replace(/^\.\//, "")}`;
-const pad = (value) => String(value).padStart(2, "0");
-function showImage(index) {
-  if (!lightbox || !lightboxImage || !visibleWorks.length) return;
-  activeIndex = (index + visibleWorks.length) % visibleWorks.length;
-  const work = visibleWorks[activeIndex];
-  lightboxImage.src = imagePath(work.file);
-  lightboxImage.alt = `Photograph ${pad(activeIndex + 1)}`;
-  if (caption) caption.textContent = `${pad(activeIndex + 1)} / ${pad(visibleWorks.length)}`;
-  lightbox.hidden = false;
+let current = 0;
+const pathFor = (file) => `../${file.replace(/^\.\//, "")}`;
+const number = (n) => String(n).padStart(2, "0");
+
+function openViewer(index) {
+  if (!viewer || !viewerImage || !works.length) return;
+  current = (index + works.length) % works.length;
+  viewerImage.src = pathFor(works[current].file);
+  viewerImage.alt = `Photograph ${number(current + 1)}`;
+  if (viewerCaption) viewerCaption.textContent = `${number(current + 1)} / ${number(works.length)}`;
+  viewer.hidden = false;
   document.body.style.overflow = "hidden";
 }
 function closeViewer() {
-  if (!lightbox || lightbox.hidden) return;
-  lightbox.hidden = true;
+  if (!viewer) return;
+  viewer.hidden = true;
   document.body.style.overflow = "";
-  if (lightboxImage) lightboxImage.removeAttribute("src");
+  if (viewerImage) viewerImage.removeAttribute("src");
 }
-function buildArchive() {
-  if (!grid || !visibleWorks.length) return;
-  if (count) count.textContent = `${visibleWorks.length} frames`;
-  const first = visibleWorks[0];
-  if (featureImage && first) featureImage.src = imagePath(first.file);
-  visibleWorks.slice(1).forEach((work, index) => {
-    const workIndex = index + 1;
-    const figure = document.createElement("figure");
-    figure.className = "archive-card";
-    const button = document.createElement("button");
-    button.type = "button";
-    button.setAttribute("aria-label", `Open photograph ${pad(workIndex + 1)}`);
-    const image = document.createElement("img");
-    image.src = imagePath(work.file);
-    image.alt = "";
-    image.loading = "lazy";
-    image.decoding = "async";
-    const figcaption = document.createElement("figcaption");
-    const label = document.createElement("span");
-    label.textContent = work.series ?? "Archive";
-    const number = document.createElement("span");
-    number.textContent = pad(workIndex + 1);
-    figcaption.append(label, number);
-    button.append(image);
-    button.addEventListener("click", () => showImage(workIndex));
-    figure.append(button, figcaption);
-    grid.append(figure);
-  });
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries, currentObserver) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          currentObserver.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
-    grid.querySelectorAll(".archive-card").forEach((card) => observer.observe(card));
-  } else {
-    grid.querySelectorAll(".archive-card").forEach((card) => card.classList.add("is-visible"));
+function makeCard(work, index, className, parent) {
+  const figure = document.createElement("figure");
+  figure.className = className;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.setAttribute("aria-label", `Open photograph ${number(index + 1)}`);
+  const img = document.createElement("img");
+  img.src = pathFor(work.file);
+  img.alt = "";
+  img.loading = index < 8 ? "eager" : "lazy";
+  img.decoding = "async";
+  const caption = document.createElement("figcaption");
+  const series = document.createElement("span");
+  series.textContent = work.series || "Archive";
+  const id = document.createElement("span");
+  id.textContent = number(index + 1);
+  caption.append(series, id);
+  button.append(img);
+  button.addEventListener("click", () => openViewer(index));
+  figure.append(button);
+  if (className === "archive-item") figure.append(caption);
+  parent.append(figure);
+}
+function revealCards(parent) {
+  const cards = parent.querySelectorAll("figure");
+  if (!("IntersectionObserver" in window)) {
+    cards.forEach((card) => card.classList.add("is-visible"));
+    return;
   }
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.04, rootMargin: "0px 0px -5% 0px" });
+  cards.forEach((card) => observer.observe(card));
 }
-document.querySelector("#lightbox-close")?.addEventListener("click", closeViewer);
-document.querySelector("#lightbox-prev")?.addEventListener("click", () => showImage(activeIndex - 1));
-document.querySelector("#lightbox-next")?.addEventListener("click", () => showImage(activeIndex + 1));
-lightbox?.addEventListener("click", (event) => { if (event.target === lightbox) closeViewer(); });
+function init() {
+  if (!works.length) return;
+  works.slice(0, 8).forEach((work, index) => makeCard(work, index, "mosaic-item", mosaic));
+  works.forEach((work, index) => makeCard(work, index, "archive-item", archive));
+  if (count) count.textContent = `${works.length} frames`;
+  revealCards(mosaic);
+  revealCards(archive);
+}
+document.querySelector("#viewer-close")?.addEventListener("click", closeViewer);
+document.querySelector("#viewer-prev")?.addEventListener("click", () => openViewer(current - 1));
+document.querySelector("#viewer-next")?.addEventListener("click", () => openViewer(current + 1));
+viewer?.addEventListener("click", (event) => { if (event.target === viewer) closeViewer(); });
 document.addEventListener("keydown", (event) => {
-  if (!lightbox || lightbox.hidden) return;
+  if (!viewer || viewer.hidden) return;
   if (event.key === "Escape") closeViewer();
-  if (event.key === "ArrowLeft") showImage(activeIndex - 1);
-  if (event.key === "ArrowRight") showImage(activeIndex + 1);
+  if (event.key === "ArrowLeft") openViewer(current - 1);
+  if (event.key === "ArrowRight") openViewer(current + 1);
 });
-buildArchive();
+init();
