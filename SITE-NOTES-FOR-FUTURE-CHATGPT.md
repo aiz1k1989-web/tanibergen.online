@@ -285,3 +285,18 @@ The user separately asked to rebuild `/repponen/` using the design principles of
 - All public archive routes must read image paths from the shared `index-main-works.js` manifest where possible. Do not reintroduce root-level numbered photo folders or hardcoded series paths.
 - The live Tanibergen homepage About Me section randomly rotates only Aizat's four named portraits in `photos/me/`: `d31bf371-c019-4ffc-9ce9-630375167175`, `IMG_5148_Original`, `IMG_9519`, and `IMG_9607-Edit` (retain file extensions in paths). Do not put Korlan/Yokikori portraits (`me1`–`me19`) in Tanibergen; those belong only in `aiz1k1989-web/portfolio`.
 - The preview-generation workflow automatically discovers every numeric folder under `photos/` (including future `8`, `9`, and later series), regenerates the shared manifest and both preview tiers, and preserves all originals. New archive series do not require manual code edits; add WebP files to the next numbered folder.
+
+
+## 21. Root rebuild "estelikter. / light table" - 14 December 2026
+
+- The user asked for a full rework of the site. The root `index.html` was rebuilt on branch `claude/loving-cerf-e6b3z1`; it goes live only when merged into `main`.
+- New files: `assets/site.css`, `assets/site.js`, `assets/favicon.svg`. The previous root (which loaded `cut/style.css` and `index-cut.js`) stays in Git history; `/cut/`, `index-cut.js` and every alternative route were not touched.
+- Opening: the self-portrait `photos/1/1.webp` is fixed as the first image (no random hero). The `estelikter.` wordmark (red full stop) is fitted by JS to the full viewport width.
+- Two archive views, switched from the header (`Sequence` / `Index`, remembered in localStorage):
+  - Sequence: numbered chapters 01-07 from the manifest series. The first landscape frame of a series (with more than 3 frames) is shown at full width, capped at viewport height; the rest use the CSS multi-column contact sheet (3 columns desktop, 2 mobile).
+  - Index: a light table of all frames in justified rows. Natural proportions, no crop. Thumbnails use the 960px `previews/` tier; other frames use `srcset` with `previews/` (960w) and `cut-previews/` (1800w).
+- Viewer: shows the cut-preview at once, then swaps to the untouched original. Neighbours are preloaded. Left/right halves, arrow keys, swipe with finger-follow, pull down to dismiss, Escape, discreet close icon, focus trap, scroll restoration. No counters, no visible arrows.
+- Each open photo writes a share link `#<series>-<frame>` (e.g. `tanibergen.online/#4-3`), which opens the viewer on load.
+- The Streamline icon hotlink was removed. Inline text arrows and an inline SVG close icon replace it, so no external requests remain on the homepage.
+- About: the user's existing words, kept verbatim, plus `Almaty — Da Nang` (the user lives in Da Nang since September 2026). The portrait rotates between the three files in `photos/me/` via `previews/photos/me/`.
+- Location in `index-main-works.js` `TANIBERGEN_CONFIG.statement` still says Bangkok; it is not used by the new root.

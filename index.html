@@ -1,65 +1,101 @@
 <!doctype html>
-<html lang="kk-Latn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Aizat Tanibergen.">
-<title>tanibergen.online - Aizat Tanibergen</title>
-<link rel="stylesheet" href="cut/style.css?v=photos-root-03">
+<title>estelikter. — Aizat Tanibergen</title>
+<meta name="description" content="estelikter. A personal photographic archive by Aizat Tanibergen.">
+<link rel="canonical" href="https://tanibergen.online/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tanibergen.online">
+<meta property="og:title" content="estelikter. — Aizat Tanibergen">
+<meta property="og:description" content="A personal photographic archive.">
+<meta property="og:url" content="https://tanibergen.online/">
+<meta property="og:image" content="https://tanibergen.online/cut-previews/photos/1/1.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="cut-previews/photos/1/1.webp" imagesrcset="previews/photos/1/1.webp 960w, cut-previews/photos/1/1.webp 1800w" imagesizes="(max-width: 760px) 100vw, 50vw" fetchpriority="high">
+<link rel="stylesheet" href="assets/site.css?v=1">
+<script>document.documentElement.className+=" js";</script>
 </head>
 <body>
-<header class="site-header">
-  <a class="wordmark" href="#top">tanibergen.online</a>
-  <!-- Link icon by Streamline, Micro Line - Free, CC BY 4.0: https://www.streamlinehq.com/icons/micro-line-free -->
-  <nav class="header-actions" aria-label="Site links">
-  <a class="about-nav" href="#about">About me</a>
-  <a class="about-nav" href="blog/">Journal</a>
-  <a class="contact-link" href="https://instagram.com/isaac_4u" target="_blank" rel="noopener noreferrer" aria-label="Instagram @isaac_4u">
-    <span>@isaac_4u</span>
-    <img src="https://assets.streamlinehq.com/image/private/w_68,h_68,ar_1/f_auto/v1/icons/interface-essential/link-abc7b.png?_a=DATAiZkSZAA0" alt="" aria-hidden="true">
-  </a>
-</nav>
+<a class="skip" href="#archive">Skip to photographs</a>
+
+<header class="bar" id="bar">
+  <a class="bar-mark" href="#top" aria-label="tanibergen.online, back to top">tanibergen.online</a>
+  <nav class="bar-nav" aria-label="Site">
+    <div class="mode" role="group" aria-label="Archive view">
+      <button type="button" class="mode-btn" data-mode="sequence" aria-pressed="true">Sequence</button>
+      <button type="button" class="mode-btn" data-mode="index" aria-pressed="false">Index</button>
+    </div>
+    <a href="#about" class="bar-link">About</a>
+    <a href="blog/" class="bar-link is-wide">Journal</a>
+  </nav>
 </header>
+
 <main id="top">
-  <section class="opening" aria-label="Photographs">
-    <h1>estelikter</h1>
-    <button class="photo-opening hero-photo" id="hero-photo" type="button" aria-label="Open self-portrait">
-      <img id="hero-image" width="1920" height="1441" alt="Self portrait by Aizat Tanibergen" fetchpriority="high" decoding="async">
+  <section class="opening" aria-label="estelikter">
+    <button type="button" class="opening-photo" id="opening-photo" aria-label="Open self-portrait">
+      <img src="cut-previews/photos/1/1.webp"
+           srcset="previews/photos/1/1.webp 960w, cut-previews/photos/1/1.webp 1800w"
+           sizes="(max-width: 760px) 100vw, 50vw"
+           width="1920" height="1441" alt="Self-portrait, Aizat Tanibergen"
+           fetchpriority="high" decoding="async" draggable="false">
     </button>
-    <div class="opening-side" id="opening-side"></div>
+    <p class="opening-meta">
+      <span>Aizat Tanibergen</span>
+      <span>Photographs</span>
+      <span class="opening-count" id="opening-count" aria-hidden="true"></span>
+    </p>
+    <h1 class="title" id="title" lang="kk-Latn" aria-label="estelikter">
+      <span class="title-line"><span class="title-word">estelikter</span><span class="dot">.</span></span>
+    </h1>
   </section>
-  <section class="archive" aria-label="Photographic archive">
-    <div class="montage" id="montage"></div>
+
+  <section class="archive" id="archive" aria-label="Photographic archive">
+    <div class="sequence" id="sequence"></div>
+    <div class="lighttable" id="lighttable" hidden></div>
+    <noscript><p class="noscript">This archive needs JavaScript to show the photographs.</p></noscript>
   </section>
-  <section class="about-section" id="about" aria-labelledby="about-title">
-    <div class="about-index">02 / About</div>
-    <div class="about-content">
-      <h2 id="about-title">About Me</h2>
-      <div class="about-grid">
-        <figure class="about-portrait">
-          <img id="about-image" alt="Portrait of Aizat Tanibergen" loading="lazy" decoding="async">
-        </figure>
-        <div class="about-copy">
-          <p>I’ve stopped doing it for now. I don’t know whether it’s temporary or permanent.</p>
-          <p>This website remains as a personal archive of photographs, places, people and moments I wanted to keep.</p>
-          <a class="about-social" href="https://instagram.com/isaac_4u" target="_blank" rel="noopener noreferrer">
-            <span>Instagram / @isaac_4u</span>
-            <img src="https://assets.streamlinehq.com/image/private/w_68,h_68,ar_1/f_auto/v1/icons/interface-essential/link-abc7b.png?_a=DATAiZkSZAA0" alt="" aria-hidden="true">
-          </a>
-        </div>
+
+  <section class="about" id="about" aria-labelledby="about-title">
+    <figure class="about-photo">
+      <img id="about-image" alt="Portrait of Aizat Tanibergen" loading="lazy" decoding="async" width="960" height="1200">
+    </figure>
+    <div class="about-text">
+      <h2 class="about-title" id="about-title">Aizat<br>Tanibergen<span class="dot">.</span></h2>
+      <p class="about-place">Almaty — Da Nang</p>
+      <div class="about-copy">
+        <p>I’ve stopped doing it for now. I don’t know whether it’s temporary or permanent.</p>
+        <p>This website remains as a personal archive of photographs, places, people and moments I wanted to keep.</p>
       </div>
+      <ul class="about-links">
+        <li><a href="https://instagram.com/isaac_4u" target="_blank" rel="noopener noreferrer">Instagram <span class="arrow" aria-hidden="true">↗</span><span class="sub">@isaac_4u</span></a></li>
+        <li><a href="blog/">Journal <span class="arrow" aria-hidden="true">→</span><span class="sub">notes</span></a></li>
+      </ul>
     </div>
   </section>
 </main>
+
+<footer class="foot">
+  <a href="#top" class="foot-top">↑ Top</a>
+  <span>tanibergen.online</span>
+</footer>
+
 <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Photograph viewer">
-  <button class="viewer-close" id="viewer-close" type="button" aria-label="Close photograph">×</button>
-  <button class="viewer-nav prev" id="viewer-prev" type="button" aria-label="Previous photograph"></button>
-  <figure class="viewer-figure"><img id="viewer-image" alt=""></figure>
-  <button class="viewer-nav next" id="viewer-next" type="button" aria-label="Next photograph"></button>
+  <div class="viewer-stage" id="viewer-stage">
+    <img class="viewer-img" id="viewer-img" alt="" draggable="false">
+  </div>
+  <button type="button" class="viewer-zone prev" id="viewer-prev" aria-label="Previous photograph"></button>
+  <button type="button" class="viewer-zone next" id="viewer-next" aria-label="Next photograph"></button>
+  <button type="button" class="viewer-close" id="viewer-close" aria-label="Close photograph">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+  </button>
 </div>
+
 <script src="index-main-works.js?v=photos-root-01"></script>
-<script src="index-cut.js?v=photos-root-07"></script>
+<script src="assets/site.js?v=1" defer></script>
 </body>
 </html>
