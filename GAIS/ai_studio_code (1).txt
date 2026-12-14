@@ -1,2 +1,0 @@
-JS check: 0 
-HTML lines: 1476

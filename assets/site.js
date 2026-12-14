@@ -6,12 +6,6 @@
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduceMotion && "IntersectionObserver" in window) doc.classList.add("motion");
 
-  var PORTRAITS = [
-    "previews/photos/me/d31bf371-c019-4ffc-9ce9-630375167175.webp",
-    "previews/photos/me/IMG_5148_Original.webp",
-    "previews/photos/me/IMG_9519.webp"
-  ];
-
   // ---------- Data ----------
 
   var source = Array.isArray(window.TANIBERGEN_WORKS) ? window.TANIBERGEN_WORKS : [];
@@ -88,7 +82,6 @@
     var groups = [];
     var byName = {};
     works.forEach(function (w, i) {
-      if (i === 0) return; // opening self-portrait lives above
       var key = w.series || "Series";
       if (!byName[key]) { byName[key] = { name: key, items: [] }; groups.push(byName[key]); }
       byName[key].items.push(i);
@@ -338,9 +331,9 @@
   }
 
   document.addEventListener("click", function (e) {
-    var t = e.target.closest && e.target.closest(".ph, #opening-photo");
+    var t = e.target.closest && e.target.closest(".ph");
     if (!t) return;
-    var idx = t.id === "opening-photo" ? 0 : +t.dataset.index;
+    var idx = +t.dataset.index;
     open(idx);
   });
   vClose.addEventListener("click", function () { close(true); });
@@ -413,15 +406,7 @@
 
   // ---------- About portrait ----------
 
-  function setupAbout() {
-    var img = document.getElementById("about-image");
-    if (!img) return;
-    img.src = PORTRAITS[Math.floor(Math.random() * PORTRAITS.length)];
-    img.addEventListener("load", function () {
-      img.width = img.naturalWidth;
-      img.height = img.naturalHeight;
-    });
-  }
+  function setupAbout() {}
 
   // ---------- Boot ----------
 
